@@ -24,7 +24,7 @@ See:
 
 OpenSubsonic is built with servers and clients trying to improve the global media center ecosystem by providing a common expandable API that can fit most of the needs of modern music apps.
 
-Any server or client can join the organization and make proposals for [OpenSubsonic](https://github.com/opensubsonic/open-subsonic-api/discussions). The only condition is that if (as a client) you request an API extension that is accepted, you engage yourself in implementing it in your client in a timely manner.
+Any server or client can join the organization and make proposals for [OpenSubsonic](https://github.com/opensubsonic/opensubsonic.github.io/discussions). The only condition is that if (as a client) you request an API extension that is accepted, you engage yourself in implementing it in your client in a timely manner.
 
 ### Servers
 
@@ -34,6 +34,7 @@ Any server or client can join the organization and make proposals for [OpenSubso
 | [Astiga](https://asti.ga)  | - |
 | [EdgeSonic](https://github.com/wuyilingwei/edgesonic) | [Documentation](https://github.com/wuyilingwei/edgesonic/blob/main/docs/OPENSUBSONIC.md) |
 | [funoteka](https://github.com/kzntsv-dev/funoteka) | [Documentation](https://github.com/kzntsv-dev/funoteka/blob/main/docs/OPENSUBSONIC.md) |
+| [GainDrive](https://www.gaindrive.org/) | [Documentation](https://www.gaindrive.org/api.html) |
 | [gonic](https://github.com/sentriz/gonic) | [Documentation](https://github.com/sentriz/gonic/wiki/subsonic-api-compatibility)  |
 | [LMS - Lightweight Music Server](https://github.com/epoupon/lms) | [Documentation](https://github.com/epoupon/lms/blob/master/SUBSONIC.md)  |
 | [Navidrome](https://www.navidrome.org/)  | [Documentation](https://www.navidrome.org/docs/developers/subsonic-api)  |
@@ -53,6 +54,7 @@ Any server or client can join the organization and make proposals for [OpenSubso
 | [Feishin (ex Sonixd)](https://github.com/jeffvli/feishin)  |   |
 | [Radiccio](https://radiccio.music) | [Documentation](https://guide.radiccio.music/sources/opensubsonic) |
 | [RoadSonic](https://www.roadsonic.com/)  | [Documentation](https://www.roadsonic.com/guides/opensubsonic-support/) |
+| [Solomorph](https://solomorph.com/)  | [Documentation](https://solomorph.com/servers/) |
 | [Supersonic](https://github.com/dweymouth/supersonic)  |   |
 | [Symfonium](https://symfonium.app/)  | [Documentation](https://support.symfonium.app/t/1178) |
 | [Tempus](https://github.com/eddyizm/tempus)  |  |
@@ -81,4 +83,4 @@ By extending the existing Subsonic API, the OpenSubsonic API hopes to create a m
 
 ## Join us
 
-Feel free to join the [OpenSubsonic](https://github.com/opensubsonic/open-subsonic-api/discussions) forum for discussions, suggestions, and questions.
+Feel free to join the [OpenSubsonic](https://github.com/opensubsonic/opensubsonic.github.io/discussions) forum for discussions, suggestions, and questions.
