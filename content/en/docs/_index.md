@@ -54,6 +54,7 @@ Any server or client can join the organization and make proposals for [OpenSubso
 | [Feishin (ex Sonixd)](https://github.com/jeffvli/feishin)  |   |
 | [Radiccio](https://radiccio.music) | [Documentation](https://guide.radiccio.music/sources/opensubsonic) |
 | [Solomorph](https://solomorph.com/)  | [Documentation](https://solomorph.com/servers/) |
+| [sonora-tui](https://github.com/ColinTenaguillo/sonora-tui)  |   |
 | [Supersonic](https://github.com/dweymouth/supersonic)  |   |
 | [Symfonium](https://symfonium.app/)  | [Documentation](https://support.symfonium.app/t/1178) |
 | [Tempus](https://github.com/eddyizm/tempus)  |  |
