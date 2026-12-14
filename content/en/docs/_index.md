@@ -36,6 +36,7 @@ Any server or client can join the organization and make proposals for [OpenSubso
 | [funoteka](https://github.com/kzntsv-dev/funoteka) | [Documentation](https://github.com/kzntsv-dev/funoteka/blob/main/docs/OPENSUBSONIC.md) |
 | [GainDrive](https://www.gaindrive.org/) | [Documentation](https://www.gaindrive.org/api.html) |
 | [gonic](https://github.com/sentriz/gonic) | [Documentation](https://github.com/sentriz/gonic/wiki/subsonic-api-compatibility)  |
+| [K7](https://github.com/kaybi-gh/K7) | [Documentation](https://github.com/kaybi-gh/K7/blob/main/docs/user/guide.md#external-music-clients-opensubsonic) |
 | [LMS - Lightweight Music Server](https://github.com/epoupon/lms) | [Documentation](https://github.com/epoupon/lms/blob/master/SUBSONIC.md)  |
 | [Navidrome](https://www.navidrome.org/)  | [Documentation](https://www.navidrome.org/docs/developers/subsonic-api)  |
 | [Nextcloud Music](https://github.com/nc-music/music)  | [Documentation](https://github.com/nc-music/music/wiki/OpenSubsonic-API)   |
