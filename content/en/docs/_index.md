@@ -42,6 +42,7 @@ Any server or client can join the organization and make proposals for [OpenSubso
 | [Qm-Music](https://github.com/chenqimiao/qm-music) | - |
 | [Radiccio Server](https://radiccio.music/server) | [Documentation](https://api-docs.radiccio.music/opensubsonic/) |
 | [Supysonic](https://github.com/spl0k/supysonic) | - |
+| [Timbre](https://github.com/gettimbre/timbre) | - |
 
 ### Clients
 
