@@ -48,7 +48,7 @@ Does not exist.
 
 ### Version 2 (enhanced — word/syllable-level with kind)
 
-When `enhanced=true` is passed to [`getLyricsBySongId`](../../endpoints/getlyricsbysongid), the response includes additional fields: `kind` to classify lyric tracks, optional exact `line.end` timing, `cueLine` arrays with word/syllable-level timing, cue `byteStart` / `byteEnd` offsets into `cueLine.value`, and optional `agents` arrays for reusable agent attribution.
+When `enhanced=true` is passed to [`getLyricsBySongId`](../../endpoints/getlyricsbysongid), the response includes additional fields: `kind` to classify lyric tracks, optional `type` to describe the intended use of a translation track, optional exact `line.end` timing, `cueLine` arrays with word/syllable-level timing, cue `byteStart` / `byteEnd` offsets into `cueLine.value`, and optional `agents` arrays for reusable agent attribution.
 
 Each `structuredLyrics` entry is self-contained. Clients should treat tracks with different `kind` values, including `main`, as independent layers rather than assuming 1:1 line or cue alignment between them. Agent identity is also scoped to a single `structuredLyrics` entry; `agents[].id` values have no meaning outside that entry. When a cue uses `byteStart` / `byteEnd`, those offsets are always relative to the final `cueLine.value` string in the same entry.
 
@@ -121,6 +121,76 @@ Each `structuredLyrics` entry is self-contained. Clients should treat tracks wit
 {{< /tab >}}
 {{< tab header="Subsonic"  >}}
 Does not exist.
+{{< /tab >}}
+{{< /tabpane >}}
+
+#### Translation type
+
+When `enhanced=true`, only `kind="translation"` entries may include `type`. It describes the intended use of the entire track. Servers **must** preserve a supported type declared by the source (for example, on a TTML `<translation>` element), even if the track is incomplete. Servers **must** omit `type` when the source supplies no supported type. Language or script alone does not determine the intended use.
+
+| `type` | Client behavior |
+| --- | --- |
+| Omitted | Treat the track as `subtitle` for compatibility with existing servers. |
+| `subtitle` | The client may display the track alongside the current primary lyrics. |
+| `replacement` | Keep the original lyrics as the default. When the user selects this track directly or through a language or script preference, display it in place of the original. |
+| Unrecognized value | The client should not overlay the track automatically. It may offer the track for explicit selection. |
+
+Selecting a replacement should leave subtitle and pronunciation tracks independently selectable. Clients that ignore `type` may still display a replacement alongside the original.
+
+##### Four tracks in one response
+
+In this `lyricsList` example, a user who prefers Simplified Chinese can read “风中有歌声” instead of “風中有歌聲” while keeping both the English subtitle and Jyutping visible. The four lines share a start time here, but clients should not assume that line indices match across tracks.
+
+{{< tabpane persist=false >}}
+{{< tab header="OpenSubsonic JSON" lang="json">}}
+{
+  "lyricsList": {
+    "structuredLyrics": [
+      {
+        "kind": "main",
+        "lang": "zh-Hant",
+        "synced": true,
+        "line": [{ "start": 12000, "value": "風中有歌聲" }]
+      },
+      {
+        "kind": "translation",
+        "type": "replacement",
+        "lang": "zh-Hans",
+        "synced": true,
+        "line": [{ "start": 12000, "value": "风中有歌声" }]
+      },
+      {
+        "kind": "translation",
+        "type": "subtitle",
+        "lang": "en-US",
+        "synced": true,
+        "line": [{ "start": 12000, "value": "There is singing in the wind" }]
+      },
+      {
+        "kind": "pronunciation",
+        "lang": "zh-Latn-jyutping",
+        "synced": true,
+        "line": [{ "start": 12000, "value": "fung1 zung1 jau5 go1 sing1" }]
+      }
+    ]
+  }
+}
+{{< /tab >}}
+{{< tab header="OpenSubsonic XML" lang="xml">}}
+<lyricsList>
+  <structuredLyrics kind="main" lang="zh-Hant" synced="true">
+    <line start="12000">風中有歌聲</line>
+  </structuredLyrics>
+  <structuredLyrics kind="translation" type="replacement" lang="zh-Hans" synced="true">
+    <line start="12000">风中有歌声</line>
+  </structuredLyrics>
+  <structuredLyrics kind="translation" type="subtitle" lang="en-US" synced="true">
+    <line start="12000">There is singing in the wind</line>
+  </structuredLyrics>
+  <structuredLyrics kind="pronunciation" lang="zh-Latn-jyutping" synced="true">
+    <line start="12000">fung1 zung1 jau5 go1 sing1</line>
+  </structuredLyrics>
+</lyricsList>
 {{< /tab >}}
 {{< /tabpane >}}
 
@@ -320,7 +390,8 @@ Does not exist.
 | `displayArtist` | `string`                             | No      | **Yes** | The artist name to display. This could be the localized name, or any other value                                                                                                                                                                                                                                                                |
 | `displayTitle`  | `string`                             | No      | **Yes** | The title to display. This could be the song title (localized), or any other value                                                                                                                                                                                                                                                              |
 | `offset`        | `number`                             | No      | **Yes** | The offset to apply to all lyric timing, in milliseconds, including both `line.start` and `line.end`. Positive means lyrics appear sooner, negative means later. If not included, the offset **must** be assumed to be 0                                                                                                                          |
-| `kind`          | `string`                             | No      | **Yes** | The primary lyric-layer classification for this `structuredLyrics` entry. One of: `main` (primary vocals for this entry, default if omitted), `translation` (a translation of another lyric layer into another language), `pronunciation` (a phonetic/romanized rendering, e.g. romaji for Japanese, pinyin for Chinese). Tracks are independent across `kind` values; clients should not assume 1:1 line or cue alignment between entries. Only returned when `enhanced=true`. Added in [`songLyrics`](../../extensions/songlyrics) version 2 |
+| `kind`          | `string`                             | No      | **Yes** | The primary lyric-layer classification for this `structuredLyrics` entry. One of: `main` (primary vocals for this entry, default if omitted), `translation` (a translation or alternate script of another lyric layer), `pronunciation` (a phonetic/romanized rendering, e.g. romaji for Japanese, pinyin for Chinese). Tracks are independent across `kind` values; clients should not assume 1:1 line or cue alignment between entries. Only returned when `enhanced=true`. Added in [`songLyrics`](../../extensions/songlyrics) version 2 |
+| `type`          | `string`                             | No      | **Yes** | Optional [translation type](#translation-type) for `kind="translation"` when `enhanced=true`. Omission implies `subtitle`. Clients should not automatically overlay unrecognized values. |
 | `agents`        | Array of [`agent`](../agent)         | No      | **Yes** | Reusable per-track attribution metadata for `cueLine` entries. When present, **must** contain at least one entry, and each `agents[].id` **must** be unique within this `structuredLyrics` entry. `agents` are optional for simple unattributed single-layer lyrics. When a `structuredLyrics` entry represents multiple vocal agents/layers, it **must** include `agents`; a single-agent attributed/default entry may also include `agents`, and if it does, exactly one agent **must** use `role: "main"`. `agents` should not be emitted without `cueLine` data |
 | `cueLine`       | Array of [`cueLine`](../cueline)     | No      | **Yes** | Word/syllable-level timing data. Each cueLine corresponds to a `line` by its `index` field. Every cueLine **must** include `value`, and every nested cue **must** include `byteStart` / `byteEnd` offsets into that exact string. If `agents` is present, every cueLine in the entry **must** include `agentId`; if `agents` is absent, cueLines **must not** include `agentId`. Only returned when `enhanced=true` and `synced` is `true`. Added in [`songLyrics`](../../extensions/songlyrics) version 2 |
 

@@ -35,12 +35,16 @@
         },
         "kind": {
             "type": "string",
-            "description": "The primary lyric-layer classification for this structuredLyrics entry. One of: main (primary vocals for this entry, default if omitted), translation (a translation of another lyric layer into another language), pronunciation (a phonetic/romanized rendering, e.g. romaji for Japanese, pinyin for Chinese). Tracks are independent across kind values; clients should not assume 1:1 line or cue alignment between entries. Only returned when enhanced=true",
+            "description": "The primary lyric-layer classification for this structuredLyrics entry. One of: main (primary vocals for this entry, default if omitted), translation (a translation or alternate script of another lyric layer), pronunciation (a phonetic/romanized rendering, e.g. romaji for Japanese, pinyin for Chinese). Tracks are independent across kind values; clients should not assume 1:1 line or cue alignment between entries. Only returned when enhanced=true",
             "enum": [
                 "main",
                 "translation",
                 "pronunciation"
             ]
+        },
+        "type": {
+            "type": "string",
+            "description": "Intended use of the entire translation track. Only returned for kind=translation when enhanced=true. Servers must preserve a supported source type even for incomplete tracks and omit this field if the source supplies no supported type. Known values are subtitle and replacement. An omitted type behaves like subtitle, which may accompany the primary lyrics. The original remains the default unless the user selects a replacement directly or through language or script preferences. A replacement takes the place of the original without disabling subtitles or pronunciation. Clients should not automatically overlay unrecognized values but may offer them for explicit selection."
         },
         "agents": {
             "type": "array",
