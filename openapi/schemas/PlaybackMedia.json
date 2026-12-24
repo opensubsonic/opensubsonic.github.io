@@ -1,0 +1,52 @@
+{
+    "title": "PlaybackMedia",
+    "type": "object",
+    "description": "Describes the media of a playback, independent of the server. Same names and values as in Child.",
+    "externalDocs": {
+        "description": "PlaybackMedia",
+        "url": "https://opensubsonic.github.io/docs/payloads/playbackmedia/"
+    },
+    "properties": {
+        "title": {
+            "type": "string",
+            "description": "The media name."
+        },
+        "artist": {
+            "type": "string",
+            "description": "The artist name."
+        },
+        "album": {
+            "type": "string",
+            "description": "The album name."
+        },
+        "duration": {
+            "type": "integer",
+            "description": "The duration of the media in seconds."
+        },
+        "musicBrainzId": {
+            "type": "string",
+            "description": "The track MusicBrainzID."
+        },
+        "isrc": {
+            "type": "array",
+            "description": "The track ISRC(s).",
+            "example": [
+                "USSM18300073",
+                "DELV42300297"
+            ],
+            "items": {
+                "type": "string"
+            }
+        },
+        "externalIds": {
+            "type": "array",
+            "description": "The IDs of the song at other services.",
+            "items": {
+                "$ref": "./ExternalId.json"
+            }
+        }
+    },
+    "required": [
+        "title"
+    ]
+}

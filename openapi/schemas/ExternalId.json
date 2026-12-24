@@ -1,0 +1,25 @@
+{
+    "title": "ExternalId",
+    "type": "object",
+    "description": "The ID of a song at another service.",
+    "externalDocs": {
+        "description": "ExternalId",
+        "url": "https://opensubsonic.github.io/docs/responses/externalid/"
+    },
+    "properties": {
+        "source": {
+            "type": "string",
+            "description": "The service the ID belongs to, in lower case. Common names are spotify, deezer, itunes, tidal, qobuz and discogs. Other names are allowed.",
+            "example": "deezer"
+        },
+        "id": {
+            "type": "string",
+            "description": "The ID of the song at that service, without a URL or prefix.",
+            "example": "363747251"
+        }
+    },
+    "required": [
+        "source",
+        "id"
+    ]
+}

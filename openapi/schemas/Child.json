@@ -151,6 +151,15 @@
             "format": "date-time",
             "description": "Date the album was last played. [ISO 8601]"
         },
+        "skipCount": {
+            "type": "integer",
+            "description": "How often the current user skipped the media. See the `playbackHistory` extension."
+        },
+        "lastSkipped": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date the current user last skipped the media. [ISO 8601]"
+        },
         "bpm": {
             "type": "integer",
             "description": "The BPM of the song."
@@ -176,6 +185,13 @@
             ],
             "items": {
                 "type": "string"
+            }
+        },
+        "externalIds": {
+            "type": "array",
+            "description": "The IDs of the song at other services.",
+            "items": {
+                "$ref": "./ExternalId.json"
             }
         },
         "genres": {

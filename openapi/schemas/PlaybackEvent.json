@@ -1,0 +1,57 @@
+{
+    "title": "PlaybackEvent",
+    "type": "object",
+    "description": "Describes a change during a playback, such as a pause, a seek, a new volume or a new output.",
+    "externalDocs": {
+        "description": "PlaybackEvent",
+        "url": "https://opensubsonic.github.io/docs/payloads/playbackevent/"
+    },
+    "properties": {
+        "type": {
+            "type": "string",
+            "description": "What changed. Servers must ignore events with a type they do not know.",
+            "enum": [
+                "paused",
+                "resumed",
+                "seeked",
+                "volume",
+                "speed",
+                "output"
+            ]
+        },
+        "at": {
+            "type": "integer",
+            "format": "int64",
+            "description": "When it happened, in milliseconds since 1 Jan 1970 (UTC).",
+            "minimum": 0
+        },
+        "positionMs": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The position in the media at that moment, in milliseconds. For `seeked`, the position before the jump.",
+            "minimum": 0
+        },
+        "value": {
+            "type": "number",
+            "format": "double",
+            "description": "The new value. Required for `seeked` (new position in milliseconds), `volume` (0.0 to 1.0) and `speed` (multiplier).",
+            "minimum": 0
+        },
+        "output": {
+            "type": "string",
+            "description": "The new output. Required for `output`. Servers must ignore a value they do not know.",
+            "enum": [
+                "speaker",
+                "wired",
+                "bluetooth",
+                "car",
+                "network"
+            ]
+        }
+    },
+    "required": [
+        "type",
+        "at",
+        "positionMs"
+    ]
+}

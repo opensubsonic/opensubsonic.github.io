@@ -1,0 +1,118 @@
+{
+    "title": "PlaybackHistoryEntry",
+    "type": "object",
+    "description": "Describes one finished playback of a media.",
+    "externalDocs": {
+        "description": "PlaybackHistoryEntry",
+        "url": "https://opensubsonic.github.io/docs/payloads/playbackhistoryentry/"
+    },
+    "properties": {
+        "id": {
+            "type": "string",
+            "description": "A unique id for this playback, created by the client. Clients should use a UUID. It never changes when the entry is sent again.",
+            "minLength": 1,
+            "maxLength": 64
+        },
+        "mediaId": {
+            "type": "string",
+            "description": "The ID of the media that was played."
+        },
+        "mediaType": {
+            "type": "string",
+            "description": "The type of the media.",
+            "enum": [
+                "song",
+                "podcast"
+            ]
+        },
+        "startedAt": {
+            "type": "integer",
+            "format": "int64",
+            "description": "When the playback started, in milliseconds since 1 Jan 1970 (UTC).",
+            "minimum": 0
+        },
+        "playedMs": {
+            "type": "integer",
+            "format": "int64",
+            "description": "How much of the media was actually played, in milliseconds, measured on the timeline of the media. Pauses, buffering and parts that were jumped over do not count. Parts that were played twice count twice.",
+            "minimum": 0
+        },
+        "media": {
+            "$ref": "./PlaybackMedia.json"
+        },
+        "endedAt": {
+            "type": "integer",
+            "format": "int64",
+            "description": "When the playback ended, in milliseconds since 1 Jan 1970 (UTC).",
+            "minimum": 0
+        },
+        "utcOffsetMinutes": {
+            "type": "integer",
+            "description": "The difference between local time and UTC when the playback started, in minutes. For example 60 for UTC+1.",
+            "minimum": -1440,
+            "maximum": 1440
+        },
+        "positionMs": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The position in the media when the playback ended, in milliseconds.",
+            "minimum": 0
+        },
+        "startReason": {
+            "type": "string",
+            "description": "Why the playback started. Omitted if the client does not know. Servers must treat a value they do not know as if it was omitted.",
+            "enum": [
+                "selected",
+                "queue"
+            ]
+        },
+        "endReason": {
+            "type": "string",
+            "description": "Why the playback ended. Omitted if the client does not know. Servers must treat a value they do not know as if it was omitted.",
+            "enum": [
+                "completed",
+                "skipped",
+                "stopped",
+                "interrupted"
+            ]
+        },
+        "playlistId": {
+            "type": "string",
+            "description": "The ID of the playlist the media was played from."
+        },
+        "shuffle": {
+            "type": "boolean",
+            "description": "Whether shuffle was on."
+        },
+        "output": {
+            "type": "string",
+            "description": "Where the sound came out when the playback started. Omitted if the client does not know. Servers must treat a value they do not know as if it was omitted.",
+            "enum": [
+                "speaker",
+                "wired",
+                "bluetooth",
+                "car",
+                "network"
+            ]
+        },
+        "loudnessNormalized": {
+            "type": "boolean",
+            "description": "Whether the client evened out the loudness of the media, for example with ReplayGain."
+        },
+        "events": {
+            "type": "array",
+            "description": "What changed during the playback, in the order it happened.",
+            "maxItems": 100,
+            "items": {
+                "$ref": "./PlaybackEvent.json"
+            }
+        }
+    },
+    "required": [
+        "id",
+        "mediaId",
+        "mediaType",
+        "startedAt",
+        "playedMs"
+    ]
+}
