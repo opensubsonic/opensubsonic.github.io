@@ -18,6 +18,7 @@ description: >
   "userRating": 5,
   "artistImageUrl": "https://demo.org/image.jpg",
   "starred": "2017-04-11T10:42:50.842Z",
+  "created": "2016-03-05T08:12:00.000Z",
   "musicBrainzId": "189002e7-3285-4e2e-92a3-7f6c30d407a2",
   "sortName": "Mello (2)",
   "disambiguation": "French electronic duo",
@@ -49,6 +50,7 @@ description: >
 | `artistImageUrl` | `string` | No  |   | An url to an external image source. |
 | `albumCount` | `int` | No |     | Artist album count.  |
 | `starred` | `string` | No |     | Date the artist was starred. [ISO 8601]|
+| `created` | `string` | No |  **Yes**   | Date the artist was added to the library, i.e. when the earliest of its current tracks was added. [ISO 8601] |
 | `musicBrainzId` | `string` | No |  **Yes**   | The artist MusicBrainzID. |
 | `sortName` | `string` | No |  **Yes**   | The artist sort name. |
 | `disambiguation` | `string` | No |  **Yes**   | A short human-readable comment, meant to be shown to users to distinguish between artists with the same name (e.g. `French electronic duo`). |
@@ -57,6 +59,7 @@ description: >
 {{% alert color="warning" title="OpenSubsonic" %}}
 New fields are added:
 
+- `created`
 - `musicBrainzId`
 - `sortName`
 - `disambiguation`
