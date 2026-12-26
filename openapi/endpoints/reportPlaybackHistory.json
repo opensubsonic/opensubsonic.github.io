@@ -1,0 +1,46 @@
+{
+    "post": {
+        "summary": "Reports one or more finished playbacks.",
+        "description": "OpenSubsonic extension name `playbackHistory` (As returned by `getOpenSubsonicExtensions`). Reports one or more finished playbacks of the current user, including skipped and partial ones. A successful response means that the server is done with every entry of the request. After any failure, the client sends the same entries again with the same ids.",
+        "operationId": "reportPlaybackHistory",
+        "tags": [
+            "Media Annotation",
+            "Extension"
+        ],
+        "requestBody": {
+            "required": true,
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "entries": {
+                                "type": "array",
+                                "description": "The finished playbacks, in any order.",
+                                "maxItems": 500,
+                                "items": {
+                                    "$ref": "../schemas/PlaybackHistoryEntry.json"
+                                }
+                            }
+                        },
+                        "required": [
+                            "entries"
+                        ]
+                    }
+                }
+            }
+        },
+        "responses": {
+            "200": {
+                "$ref": "../responses/EmptySubsonicResponse.json"
+            },
+            "404": {
+                "description": "Extension not supported."
+            }
+        },
+        "externalDocs": {
+            "description": "reportPlaybackHistory",
+            "url": "https://opensubsonic.github.io/docs/endpoints/reportplaybackhistory/"
+        }
+    }
+}

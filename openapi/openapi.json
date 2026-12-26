@@ -315,6 +315,9 @@
         "/rest/reportPlayback": {
             "$ref": "./endpoints/reportPlayback.json"
         },
+        "/rest/reportPlaybackHistory": {
+            "$ref": "./endpoints/reportPlaybackHistory.json"
+        },
         "/rest/savePlayQueue": {
             "$ref": "./endpoints/savePlayQueue.json"
         },

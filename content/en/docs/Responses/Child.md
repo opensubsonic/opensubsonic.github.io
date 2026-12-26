@@ -32,6 +32,8 @@ description: >
   "path": "The New Deal/Live at The Casbah - 2005-04-29/04 - \"polar expedition\".flac",
   "playCount": 8,
   "played": "2023-03-26T22:27:46Z",
+  "skipCount": 2,
+  "lastSkipped": "2023-03-20T18:02:11Z",
   "discNumber": 1,
   "created": "2023-03-14T17:51:22.112827504Z",
   "albumId": "e8a0685e3f3ec6f251649af2b58b8617",
@@ -48,6 +50,12 @@ description: >
     "DELV42300297",
     "DEE868300011",
     "DEE868300007"
+  ],
+  "externalIds": [
+    {
+      "source": "deezer",
+      "id": "363747251"
+    }
   ],
   "genres": [
     {
@@ -209,11 +217,14 @@ description: >
 | `originalWidth` | `int` | No |   | The video original Width |
 | `originalHeight` | `int` | No |   | The video original Height |
 | `played` | `string` | No | **Yes**  | Date the album was last played. [ISO 8601]|
+| `skipCount` | `long` | No | **Yes** | How often the current user skipped the media. See the [`playbackHistory`](../../extensions/playbackhistory) extension. |
+| `lastSkipped` | `string` | No | **Yes** | Date the current user last skipped the media. [ISO 8601] |
 | `bpm` | `int` | No |   **Yes**   | The BPM of the song. |
 | `comment` | `string` | No |  **Yes**  | The comment tag of the song. |
 | `sortName` | `string` | No |  **Yes**   | The song sort name. |
 | `musicBrainzId` | `string` | No |  **Yes**   | The track MusicBrainzID. |
 | `isrc` | Array of `string` | No |  **Yes**   | The track ISRC(s). |
+| `externalIds` | Array of [`ExternalId`](../externalid) | No | **Yes** | The IDs of the song at other services. |
 | `genres` | Array of [`ItemGenre`](../itemgenre) | No | **Yes**  | The list of all genres of the song. |
 | `artists` | Array of [`ArtistID3`](../artistid3) | No | **Yes**  | The list of all song artists of the song. (Note: Only the required [`ArtistID3`](../artistid3) fields should be returned by default)|
 | `displayArtist` | `string` | No |  **Yes**   | The single value display artist. |
@@ -232,11 +243,14 @@ description: >
 New fields are added:
 
 - `played`
+- `skipCount`
+- `lastSkipped`
 - `bpm`
 - `comment`
 - `sortName`
 - `musicBrainzId`
 - `isrc`
+- `externalIds`
 - `genres`
 - `artists`
 - `displayArtist`
