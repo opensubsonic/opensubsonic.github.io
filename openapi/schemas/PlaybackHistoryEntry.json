@@ -34,7 +34,7 @@
         "playedMs": {
             "type": "integer",
             "format": "int64",
-            "description": "How much of the media was actually played, in milliseconds, measured on the timeline of the media. Pauses, buffering and parts that were jumped over do not count. Parts that were played twice count twice.",
+            "description": "How much of the media was actually played, in milliseconds, measured on the timeline of the media. Pauses, buffering and parts that were jumped over do not count. Parts that were played twice count twice. 0 if the user moved on before anything could be heard.",
             "minimum": 0
         },
         "media": {
@@ -60,25 +60,22 @@
         },
         "startReason": {
             "type": "string",
-            "description": "Why the playback started. Omitted if the client does not know. Servers must treat a value they do not know as if it was omitted.",
-            "enum": [
-                "selected",
-                "queue"
-            ]
+            "description": "Why the playback started. Omitted if the client does not know. Servers must treat a value they do not know as if it was omitted. Known values: `selected`, `queue`.",
+            "example": "selected"
         },
         "endReason": {
             "type": "string",
-            "description": "Why the playback ended. Omitted if the client does not know. Servers must treat a value they do not know as if it was omitted.",
-            "enum": [
-                "completed",
-                "skipped",
-                "stopped",
-                "interrupted"
-            ]
+            "description": "Why the playback ended. Omitted if the client does not know. Servers must treat a value they do not know as if it was omitted. Known values: `completed`, `skipped`, `stopped`, `interrupted`.",
+            "example": "completed"
         },
-        "playlistId": {
+        "contextType": {
             "type": "string",
-            "description": "The ID of the playlist the media was played from."
+            "description": "The kind of list the media was played from. Omitted if the client does not know or none fits. Servers must treat a value they do not know as if it was omitted. Known values: `playlist`, `album`, `artist`, `similar`.",
+            "example": "playlist"
+        },
+        "contextId": {
+            "type": "string",
+            "description": "The ID that belongs to `contextType`: the playlist, album or artist, or for `similar` the song, album or artist the suggestions are based on."
         },
         "shuffle": {
             "type": "boolean",
@@ -86,14 +83,8 @@
         },
         "output": {
             "type": "string",
-            "description": "Where the sound came out when the playback started. Omitted if the client does not know. Servers must treat a value they do not know as if it was omitted.",
-            "enum": [
-                "speaker",
-                "wired",
-                "bluetooth",
-                "car",
-                "network"
-            ]
+            "description": "Where the sound came out when the playback started. Omitted if the client does not know. Servers must treat a value they do not know as if it was omitted. Known values: `speaker`, `wired`, `bluetooth`, `car`, `network`.",
+            "example": "speaker"
         },
         "loudnessNormalized": {
             "type": "boolean",
@@ -101,7 +92,7 @@
         },
         "events": {
             "type": "array",
-            "description": "What changed during the playback, in the order it happened.",
+            "description": "What changed during the playback, in the order it happened. Further ones than the limit are left out.",
             "maxItems": 100,
             "items": {
                 "$ref": "./PlaybackEvent.json"

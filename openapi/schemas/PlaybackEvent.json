@@ -9,15 +9,8 @@
     "properties": {
         "type": {
             "type": "string",
-            "description": "What changed. Servers must ignore events with a type they do not know.",
-            "enum": [
-                "paused",
-                "resumed",
-                "seeked",
-                "volume",
-                "speed",
-                "output"
-            ]
+            "description": "What changed. Servers must ignore events with a type they do not know. Known values: `paused`, `resumed`, `seeked`, `volume`, `speed`, `output`.",
+            "example": "paused"
         },
         "at": {
             "type": "integer",
@@ -39,14 +32,8 @@
         },
         "output": {
             "type": "string",
-            "description": "The new output. Required for `output`. Servers must ignore a value they do not know.",
-            "enum": [
-                "speaker",
-                "wired",
-                "bluetooth",
-                "car",
-                "network"
-            ]
+            "description": "The new output. Required for `output`. Servers must ignore a value they do not know. Known values: `speaker`, `wired`, `bluetooth`, `car`, `network`.",
+            "example": "speaker"
         }
     },
     "required": [

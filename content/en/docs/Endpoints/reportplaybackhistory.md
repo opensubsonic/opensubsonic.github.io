@@ -44,7 +44,8 @@ The request body must be a JSON object (`Content-Type: application/json`).
       "playedMs": 12000,
       "positionMs": 12000,
       "endReason": "skipped",
-      "playlistId": "800000075"
+      "contextType": "playlist",
+      "contextId": "800000075"
     },
     {
       "id": "0b0f6f0e-6d0c-4c55-9a57-3f1c0c5f7f11",
@@ -63,7 +64,8 @@ The request body must be a JSON object (`Content-Type: application/json`).
       "positionMs": 227000,
       "startReason": "queue",
       "endReason": "completed",
-      "playlistId": "800000075",
+      "contextType": "playlist",
+      "contextId": "800000075",
       "output": "network"
     }
   ]
@@ -74,7 +76,7 @@ Does not exist.
 {{< /tab >}}
 {{< /tabpane >}}
 
-A request can have at most 500 entries and a body of at most 1 MB. Clients split a longer history into several requests.
+A request can have at most 500 entries and a body of at most 1 MB (1,000,000 bytes). Clients split a longer history into several requests.
 
 ### Example
 
@@ -112,7 +114,7 @@ To make this work, servers:
 - **must** ignore an entry when they already stored one with the same `id` for the same user.
 - **must not** fail the request because of a single entry. An entry with an invalid required value is ignored. If only an optional value is invalid, the rest of the entry is kept.
 - **should** keep an entry with an unknown `mediaId` if it has a `media` object, because the media may have been deleted or replaced since then. Without `media`, such an entry can be ignored.
-- **should** keep a `playlistId` they do not know, because the playlist may have been deleted or replaced since then.
+- **should** keep a `contextId` they do not know, because the playlist or album may have been deleted or replaced since then.
 - **must** accept requests up to the limits above, and can refuse larger ones with error `0`.
 - **must not** ignore an entry because of its age.
 
