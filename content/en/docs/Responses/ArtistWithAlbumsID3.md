@@ -16,6 +16,7 @@ description: >
   "userRating": 5,
   "artistImageUrl": "https://demo.org/image.jpg",
   "starred": "2017-04-11T10:42:50.842Z",
+  "created": "2016-03-05T08:12:00.000Z",
   "musicBrainzId": "189002e7-3285-4e2e-92a3-7f6c30d407a2",
   "sortName": "Mello (2)",
   "roles": [
@@ -91,6 +92,7 @@ description: >
 | `albumCount`     | `int`                              | **Yes** |         | Artist album count.                                    |
 | `starred`        | `string`                           | No      |         | Date the artist was starred. [ISO 8601]                |
 | `album`          | Array of [`AlbumID3`](../albumid3) | No      |         | Artist albums                                          |
+| `created`        | `string`                           | No      | **Yes** | Date the artist was added to the library, i.e. when the earliest of its current tracks was added. [ISO 8601] |
 | `musicBrainzId`  | `string`                           | No      | **Yes** | The artist MusicBrainzID.                              |
 | `sortName`       | `string`                           | No      | **Yes** | The artist sort name.                                  |
 | `roles`          | Array of `string`                  | No      | **Yes** | The list of all roles this artist has in the library.  |
@@ -98,6 +100,7 @@ description: >
 {{% alert color="warning" title="OpenSubsonic" %}}
 New fields are added:
 
+- `created`
 - `musicBrainzId`
 - `sortName`
 - `roles`
