@@ -22,6 +22,11 @@
             "type": "integer",
             "description": "Artist album count."
         },
+        "created": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date the earliest of the artist's current tracks was added to the library. [ISO 8601]"
+        },
         "starred": {
             "type": "string",
             "format": "date-time",
